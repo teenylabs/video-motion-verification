@@ -1,6 +1,12 @@
 # OS
 .DS_Store
 
+# Node
+node_modules/
+dist/
+build/
+npm-debug.log*
+
 # Python
 __pycache__/
 *.py[cod]
@@ -9,15 +15,15 @@ venv/
 env/
 *.egg-info/
 
-# Node
-node_modules/
-dist/
-build/
-
 # Env / secrets
 .env
 .env.local
 
-# Media artifacts (large; uncomment/adjust as the project takes shape)
-# *.mp4
-# *.mov
+# Harness output (regenerable captures + screenshots)
+captures/
+test-results/
+playwright-report/
+
+# Media artifacts (large)
+*.mp4
+*.mov

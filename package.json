@@ -1,0 +1,14 @@
+{
+  "name": "animation-verifier",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Motion-aware verification harness for agent-generated animation.",
+  "scripts": {
+    "capture": "node src/harness/capture.mjs",
+    "hello": "node src/harness/capture.mjs --component hello-world"
+  },
+  "dependencies": {
+    "playwright": "^1.49.0"
+  }
+}

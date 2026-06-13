@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>modal-slide-in</title>
+  <style>
+    html, body { margin: 0; height: 100%; }
+    body {
+      font: 500 16px/1.4 system-ui, sans-serif;
+      background: #0f172a; color: #e2e8f0;
+      display: grid; place-items: center;
+    }
+    #open {
+      padding: 12px 20px; border: 0; border-radius: 10px;
+      background: #6366f1; color: white; font: inherit; cursor: pointer;
+    }
+    #backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      opacity: 0; pointer-events: none;
+      transition: opacity 300ms ease-out;
+    }
+    #modal {
+      position: fixed; top: 50%; left: 50%;
+      width: 320px; padding: 28px; box-sizing: border-box;
+      border-radius: 16px; background: #1e293b; color: #f8fafc;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+      /* closed: 120px below center, transparent */
+      transform: translate(-50%, calc(-50% + 120px));
+      opacity: 0; pointer-events: none;
+      /* the known animation: ~300ms, decelerating (ease-out) */
+      transition: transform 300ms ease-out, opacity 300ms ease-out;
+    }
+    body.open #backdrop { opacity: 1; }
+    body.open #modal {
+      transform: translate(-50%, -50%);
+      opacity: 1; pointer-events: auto;
+    }
+  </style>
+</head>
+<body>
+  <button id="open">Open modal</button>
+  <div id="backdrop"></div>
+  <div id="modal">
+    <h2 style="margin:0 0 8px">Welcome</h2>
+    <p style="margin:0">A modal that slides up and fades in.</p>
+  </div>
+  <script>
+    document.getElementById('open').addEventListener('click', () => {
+      document.body.classList.add('open');
+    });
+  </script>
+</body>
+</html>

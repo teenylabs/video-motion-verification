@@ -1,0 +1,9 @@
+{
+  "id": "hello-world",
+  "entry": "index.html",
+  "viewport": { "width": 800, "height": 600 },
+  "trigger": null,
+  "track": [{ "name": "hello", "selector": "#hello" }],
+  "captureWindowMs": 200,
+  "frameSamples": [0, 1.0]
+}
